@@ -777,7 +777,7 @@ $ echo 'login=${LOGNAME}' | envsubst
 
 Записать текстовый файл с несколькими строками, без подстановки переменных:
 ```
-$ cat > out.yml <<'EOF'
+$ cat > out.yml << 'EOF'
 tmp: /tmp
 home: ${HOME}
 EOF
@@ -792,7 +792,7 @@ EOF
 
 Записать текстовый файл с несколькими строками, с подстановкой переменных:
 ```
-$ cat > out.yml <<EOF
+$ cat > out.yml << EOF
 tmp: /tmp
 home: ${HOME}
 EOF
@@ -807,11 +807,14 @@ Pin-Priority: 1001
 EOF
 ```
 
-Сравнение папок при помощи пакета `diffoscope`:
+Сравнить содержимое 2 каталогов (нужен пакет `diffoscope`):
 ```
-$ diffoscope --html=log.html --exclude-directory-metadata=yes --max-page-size=15000000 --max-page-diff-block-lines=5000 --no-default-limits ⟨path 1⟩ ⟨path 2⟩
+$ diffoscope --exclude-directory-metadata=yes --max-page-size=15000000 --max-page-diff-block-lines=5000 \
+    --no-default-limits ⟨path 1⟩ ⟨path 2⟩
 ```
-`--exclude=⟨pattern⟩` позволяет игнорировать ненужные файлы, причём аргументов `--exclude` может быть несколько.
+Примечания:
+1. `--exclude=⟨pattern⟩` позволяет игнорировать ненужные файлы, причём аргументов `--exclude` может быть несколько.
+1. `--html=out.html` позволяет сгенерировать отчет в виде HTML.
 
 Выполнить XSLT-преобразование:
 ```
