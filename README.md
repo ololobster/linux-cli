@@ -775,6 +775,38 @@ fi
 $ echo 'login=${LOGNAME}' | envsubst
 ```
 
+Записать текстовый файл с несколькими строками, без подстановки переменных:
+```
+$ cat > out.yml <<'EOF'
+tmp: /tmp
+home: ${HOME}
+EOF
+```
+Примечания:
+1. Выходной файл `out.yml`:
+   ```
+   tmp: /tmp
+   home: ${HOME}
+   ```
+1. Не получится с `sudo`.
+
+Записать текстовый файл с несколькими строками, с подстановкой переменных:
+```
+$ cat > out.yml <<EOF
+tmp: /tmp
+home: ${HOME}
+EOF
+```
+
+Записать текстовый файл с несколькими строками (вариант с `tee` и `sudo`):
+```
+$ sudo tee /etc/apt/preferences.d/test.pref > /dev/null << 'EOF'
+Package: *
+Pin: release o=test,c=main
+Pin-Priority: 1001
+EOF
+```
+
 Сравнение папок при помощи пакета `diffoscope`:
 ```
 $ diffoscope --html=log.html --exclude-directory-metadata=yes --max-page-size=15000000 --max-page-diff-block-lines=5000 --no-default-limits ⟨path 1⟩ ⟨path 2⟩
